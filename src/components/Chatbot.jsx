@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
+import { profile } from '../data';
 
 const Chatbot = () => {
     const [isActive, setIsActive] = useState(false);
     const [messages, setMessages] = useState([
-        { text: "Hi! I'm Esakki Anand's AI assistant. Ask me about his skills, projects, or how to contact him!", isUser: false }
+        { text: "Hi! I'm Esakki Anand's AI assistant. Ask me about his skills, projects, experience or how to contact him!", isUser: false }
     ]);
     const [inputValue, setInputValue] = useState('');
     const messagesEndRef = useRef(null);
@@ -18,24 +19,26 @@ const Chatbot = () => {
     }, [messages, isActive]);
 
     const getBotResponse = (input) => {
-        const lowerInput = input.toLowerCase();
-        if (lowerInput.includes('skill') || lowerInput.includes('tech') || lowerInput.includes('stack')) {
-            return "My core skills include Python, Java, C, Machine/Deep Learning (Pandas, Numpy, OpenCV, CNN), Full Stack (React.js), and Visual Design via Unreal Engine.";
-        } else if (lowerInput.includes('project') || lowerInput.includes('work') || lowerInput.includes('portfolio')) {
-            return "I've built 7+ projects! My favorites are EmpowerHer (a women's safety CV web app), FileMind AI (LLM retrieval system), and a Geospatial Boundary Surveillance IoT system.";
-        } else if (lowerInput.includes('contact') || lowerInput.includes('email') || lowerInput.includes('hire') || lowerInput.includes('reach')) {
-            return "You can reach me via email at esakkianand852@gmail.com, or call me at +91 8838790512. Check my LinkedIn via the contact section!";
-        } else if (lowerInput.includes('education') || lowerInput.includes('college') || lowerInput.includes('study') || lowerInput.includes('university') || lowerInput.includes('degree')) {
-            return "I am currently pursuing my B.Tech in Computer Science and Business Systems at Francis Xavier Engineering College (2023-2027) with an 8.51 CGPA.";
-        } else if (lowerInput.includes('experience') || lowerInput.includes('intern') || lowerInput.includes('job')) {
-            return "I have completed 4 internships: Software Developer at Profit.co, Machine Learning Intern at IIT Ropar, Machine Learning Intern at Corizo, and AIML Inplant Training at Codebind Technologies.";
-        } else if (lowerInput.includes('award') || lowerInput.includes('hackathon') || lowerInput.includes('prize')) {
-            return "I have won 6+ hackathons, including the Visai Hackathon 2026 (Marvell Company), Aatral Project Expo, and Gracevity Project Expo!";
-        } else if (lowerInput.includes('hi') || lowerInput.includes('hello') || lowerInput.includes('hey')) {
-            return "Hello there! I'm Esakki Anand's AI assistant. You can ask me about his skills, projects, education, or contact info!";
-        } else {
-            return "That's an interesting question! While I'm just a simple bot, I suggest reaching out directly to Esakki via the contact form for a detailed answer.";
+        const q = input.toLowerCase();
+        const has = (...words) => words.some(w => q.includes(w));
+        if (has('skill', 'tech', 'stack', 'language')) {
+            return "Core skills: Python, Java, C, JavaScript & TypeScript; full stack with MERN, Angular, Next.js, Spring Boot, FastAPI, REST & WebSockets; ML/DL with Pandas, NumPy, Scikit-Learn, PyTorch, YOLOv8 & OpenCV; tools like Git, Docker, AWS, Vercel, Render, Hailo-8 and Raspberry Pi 5 AI HAT+.";
+        } else if (has('project', 'work', 'portfolio', 'built')) {
+            return "Highlights: Seraph Zenith (drone vision & edge AI, 86.2% mAP@50), ServeQR (multi-restaurant QR ordering, live demo), MSME Hub (incubation platform, live demo) and a GPS + LoRa boundary surveillance system for coastal fishermen. See the Work section for all of them!";
+        } else if (has('contact', 'email', 'hire', 'reach', 'phone')) {
+            return `You can reach me at ${profile.email} or ${profile.phone}, or connect on LinkedIn via the links on this page.`;
+        } else if (has('education', 'college', 'study', 'university', 'degree', 'cgpa')) {
+            return "I'm pursuing a B.Tech in Computer Science and Business Systems at Francis Xavier Engineering College (2023–2027) with a CGPA of 8.61. HSC (Maths & CS): 88.2%.";
+        } else if (has('experience', 'intern', 'job')) {
+            return "Experience: Software Developer at Profit.co (OKR module), Full Stack Intern at IIT Ropar (MERN), ML Intern at Corizo, and AIML in-plant training at Codebind Technologies.";
+        } else if (has('award', 'hackathon', 'prize', 'achieve')) {
+            return "First prizes at VISAI Hackathon 2026, Aatral Project Expo, Gracevity Project Expo and NGC Tirunelveli Quiz; 2nd at PCI Coder's Battle; 3rd at QModelX Hackathon. I'm also an active Google Student Ambassador (2025).";
+        } else if (has('cert')) {
+            return "Certifications: NPTEL (IoT, Joy of Computing using Python), Cisco Software Development Essentials, DeepLearning.AI Neural Networks & Deep Learning, IBM EDA for ML, and Google Foundations of Project Management.";
+        } else if (has('hi', 'hello', 'hey')) {
+            return "Hello there! Ask me about Esakki's skills, projects, experience, achievements or how to get in touch.";
         }
+        return "Good question! I'm a simple bot — for anything detailed, please reach out through the contact form.";
     };
 
     const handleSubmit = (e) => {
@@ -62,7 +65,7 @@ const Chatbot = () => {
                     </div>
                     <button className="chat-close-btn" id="chatCloseBtn" onClick={() => setIsActive(false)}>&times;</button>
                 </div>
-                <div className="chat-messages" id="chatMessages">
+                <div className="chat-messages" id="chatMessages" data-lenis-prevent>
                     {messages.map((msg, idx) => (
                         <div key={idx} className={`message ${msg.isUser ? 'user-message' : 'bot-message'}`}>
                             {msg.text}

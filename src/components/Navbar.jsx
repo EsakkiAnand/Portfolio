@@ -1,82 +1,87 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Menu } from 'lucide-react';
+import { Menu, X, Code, Play, Pause, House, User, Laptop, GraduationCap, FolderGit2, Briefcase, Award, Headphones } from 'lucide-react';
 
-const Navbar = () => {
-    const [scrolled, setScrolled] = useState(false);
-    const [theme, setTheme] = useState(localStorage.getItem('portfolio-theme') || 'dark');
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const links = [
+    ['home', 'Home', House],
+    ['about', 'About', User],
+    ['skills', 'Skills', Laptop],
+    ['education', 'Education', GraduationCap],
+    ['work', 'Work', FolderGit2],
+    ['experience', 'Experience', Briefcase],
+    ['certification', 'Certification', Award],
+    ['contact', 'Contact', Headphones],
+];
+const iconFor = Object.fromEntries(links.map(([id, , Icon]) => [id, Icon]));
 
+// Logo cube: turns a quarter each time the section changes; the face that comes forward shows its icon
+const LogoCube = ({ turn, faces }) => (
+    <span className="logo-cube" aria-hidden="true">
+        <span className="cube-body" style={{ '--turn': turn }}>
+            {faces.map((id, i) => {
+                const Icon = iconFor[id] || Code;
+                return <span className="cube-face" key={i} style={{ '--i': i }}><Icon size={16} /></span>;
+            })}
+        </span>
+    </span>
+);
+
+const Navbar = ({ autoScroll, onToggleAutoScroll }) => {
+    const [open, setOpen] = useState(false);
+    const [nav, setNav] = useState({ active: 'home', turn: 0, faces: ['home', 'code', 'code', 'code'] });
+    const { active } = nav;
+
+    // Highlight the link of the section in view
     useEffect(() => {
-        // Init theme
-        if (theme === 'light') {
-            document.body.classList.add('light-theme');
-        } else {
-            document.body.classList.remove('light-theme');
-        }
-        localStorage.setItem('portfolio-theme', theme);
-    }, [theme]);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    const toggleTheme = () => {
-        setTheme(theme === 'light' ? 'dark' : 'light');
-    };
-
-    const toggleMobileMenu = () => {
-        setMobileMenuOpen(!mobileMenuOpen);
-    };
-    
-    // Close mobile menu on resize
-    useEffect(() => {
-        const handleResize = () => {
-            if (window.innerWidth > 768) {
-                setMobileMenuOpen(false);
+        const onScroll = () => {
+            let current = 'home';
+            for (const [id] of links) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= 120) current = id;
             }
+            setNav(prev => {
+                if (prev.active === current) return prev;
+                const turn = prev.turn + 1;
+                const faces = [...prev.faces];
+                faces[((turn % 4) + 4) % 4] = current;
+                return { active: current, turn, faces };
+            });
+            setOpen(false);
         };
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
     return (
-        <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
-            <div className="container nav-container">
-                <a href="#" className="logo">
-                    <span className="text-gradient">Esakki Anand's Portfolio</span>
-                </a>
-                
-                <ul className={`nav-links ${mobileMenuOpen ? 'active' : ''}`} id="navLinks">
-                    <li><a href="#about" className="nav-link" onClick={() => setMobileMenuOpen(false)}>About</a></li>
-                    <li><a href="#skills" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Skills</a></li>
-                    <li><a href="#projects" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Projects</a></li>
-                    <li><a href="#journey" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Journey</a></li>
-                    <li><a href="#contact" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Contact</a></li>
-                </ul>
+        <header className="header">
+            <a href="#home" className="logo"><LogoCube turn={nav.turn} faces={nav.faces} /> Esakki Anand</a>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <button 
-                        id="themeToggle" 
-                        className="theme-toggle-btn" 
-                        title={theme === 'light' ? "Switch to Dark Theme" : "Switch to Light Theme"}
-                        onClick={toggleTheme}
-                    >
-                        {theme === 'light' ? <Sun /> : <Moon />}
-                    </button>
-                    <button 
-                        className="mobile-menu-btn" 
-                        id="mobileMenuBtn"
-                        onClick={toggleMobileMenu}
-                    >
-                        <Menu />
-                    </button>
-                </div>
+            <nav className={`navbar ${open ? 'nav-toggle' : ''}`}>
+                <ul>
+                    {links.map(([id, label]) => (
+                        <li key={id}>
+                            <a href={`#${id}`} className={active === id ? 'active' : ''} onClick={() => setOpen(false)}>
+                                {label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+
+            <div className="header-actions">
+                <button
+                    className={`auto-btn ${autoScroll ? 'on' : ''}`}
+                    onClick={onToggleAutoScroll}
+                    title={autoScroll ? 'Stop auto scroll' : 'Auto scroll the page'}
+                    aria-pressed={autoScroll}
+                >
+                    {autoScroll ? <Pause size={16} /> : <Play size={16} />}
+                    <span>Auto Scroll</span>
+                </button>
+                <button className="menu-btn" aria-label="Toggle menu" onClick={() => setOpen(!open)}>
+                    {open ? <X /> : <Menu />}
+                </button>
             </div>
-        </nav>
+        </header>
     );
 };
 

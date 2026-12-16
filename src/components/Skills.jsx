@@ -1,76 +1,61 @@
 import React from 'react';
+import { Laptop } from 'lucide-react';
+import { skills, techCloud } from '../data';
+import { iconMap } from './iconMap';
+import TagSphere from './TagSphere';
+import SkillIcon from './SkillIcon';
+import { skillColor } from './skillIcons';
+import Flap from './Flap';
+
+// Accent gradient per category card (cycled)
+const accents = [
+    ['#00e5ff', '#2563eb'],
+    ['#ffd900', '#ff7b00'],
+    ['#f472b6', '#8a2be2'],
+    ['#34d399', '#0ea5e9'],
+    ['#fb923c', '#e11d48'],
+    ['#a78bfa', '#6366f1'],
+];
 
 const Skills = () => {
     return (
-        <section id="skills" className="section container">
-            <h2 className="section-title fade-in"><span className="text-gradient">Technical Skills</span></h2>
-            <div className="skills-category-grid">
-                
-                <div className="skill-category-card glass-panel fade-in">
-                    <h3 className="category-header">Programming Languages</h3>
-                    <ul className="skill-list">
-                        <li>Java</li>
-                        <li>Python</li>
-                        <li>C</li>
-                    </ul>
-                </div>
+        <section className="skills" id="skills">
+            <h2 className="heading"><Laptop /> <Flap text="Skills &" /> <span className="fl">Abilities</span></h2>
 
-                <div className="skill-category-card glass-panel fade-in" style={{ transitionDelay: '0.1s' }}>
-                    <h3 className="category-header">Machine Learning & AI</h3>
-                    <ul className="skill-list">
-                        <li>Pandas & NumPy</li>
-                        <li>Regression & Classification</li>
-                        <li>Data Processing & Model Building</li>
-                        <li>Deep Learning (NN, LSTM)</li>
-                        <li>LLM, NLP, Computer Vision</li>
-                    </ul>
+            <div className="skills-top">
+                <div className="sphere-wrap reveal">
+                    <TagSphere words={techCloud} />
+                    <p className="sphere-hint">Move your pointer over the sphere</p>
                 </div>
+            </div>
 
-                <div className="skill-category-card glass-panel fade-in" style={{ transitionDelay: '0.2s' }}>
-                    <h3 className="category-header">Web Technologies</h3>
-                    <ul className="skill-list">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>React.js</li>
-                    </ul>
+            <div className="container">
+                <div className="row">
+                    {skills.map(({ title, icon, items }, i) => {
+                        const Icon = iconMap[icon];
+                        const [a, b] = accents[i % accents.length];
+                        return (
+                            <div className="bar tilt reveal" data-tilt-max="10" key={title}
+                                style={{ '--a1': a, '--a2': b }}>
+                                <div className="info depth">
+                                    <span className="cat-icon"><Icon size={26} /></span>
+                                    <div>
+                                        <h3>{title}</h3>
+                                        <small>{items.length} skills</small>
+                                    </div>
+                                </div>
+                                <ul className="chips depth-sm">
+                                    {items.map(item => (
+                                        <li key={item} style={{ '--brand': skillColor(item) }}>
+                                            <span className="logo"><SkillIcon name={item} size={16} /></span>
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        );
+                    })}
                 </div>
-
-                <div className="skill-category-card glass-panel fade-in" style={{ transitionDelay: '0.3s' }}>
-                    <h3 className="category-header">Backend & Databases</h3>
-                    <ul className="skill-list">
-                        <li>Spring Boot</li>
-                        <li>Flask & Node.js</li>
-                        <li>MongoDB & SQL</li>
-                    </ul>
-                </div>
-
-                <div className="skill-category-card glass-panel fade-in" style={{ transitionDelay: '0.4s' }}>
-                    <h3 className="category-header">Tools & Platforms</h3>
-                    <ul className="skill-list">
-                        <li>Git</li>
-                        <li>Docker</li>
-                        <li>AWS</li>
-                        <li>VS Code</li>
-                        <li>Vercel</li>
-                        <li>Render</li>
-                        <li>OpenCV</li>
-                        <li>ONNX</li>
-                        <li>Hailo-8</li>
-                        <li>Raspberry Pi 5 AI HAT+</li>
-                    </ul>
-                </div>
-
-                <div className="skill-category-card glass-panel fade-in" style={{ transitionDelay: '0.5s' }}>
-                    <h3 className="category-header">Soft Skills</h3>
-                    <ul className="skill-list">
-                        <li>Leadership</li>
-                        <li>Adaptability</li>
-                        <li>Problem Solving</li>
-                        <li>Resilience</li>
-                    </ul>
-                </div>
-
             </div>
         </section>
     );

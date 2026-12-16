@@ -1,106 +1,164 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronUp } from 'lucide-react';
+import Loader from './components/Loader';
+import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import GlobeSection from './components/GlobeSection';
 import About from './components/About';
 import Skills from './components/Skills';
+import Education from './components/Education';
 import Projects from './components/Projects';
-import Journey from './components/Journey';
+import Experience from './components/Experience';
+import Achievements from './components/Achievements';
+import Certifications from './components/Certifications';
+import GithubSection from './components/GithubSection';
 import Contact from './components/Contact';
 import Chatbot from './components/Chatbot';
 import Footer from './components/Footer';
+import { initSmoothScroll, getLenis } from './lib/smooth';
+
+const TITLE = 'Esakki Anand M | Portfolio';
+
+// Pointer-driven 3D tilt + glare for every `.tilt` element (event delegation, so new cards work too)
+function useTilt() {
+    useEffect(() => {
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        let current = null;
+
+        const reset = (el) => {
+            el.style.transform = '';
+            el.classList.remove('tilting');
+        };
+        const onMove = (e) => {
+            const el = e.target.closest?.('.tilt');
+            if (current && current !== el) reset(current);
+            current = el;
+            if (!el) return;
+            const max = Number(el.dataset.tiltMax || 12);
+            const r = el.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            el.classList.add('tilting');
+            el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * max}deg) rotateY(${(px - 0.5) * max}deg) scale3d(1.03,1.03,1.03)`;
+            el.style.setProperty('--gx', `${px * 100}%`);
+            el.style.setProperty('--gy', `${py * 100}%`);
+        };
+        const onLeave = () => { if (current) reset(current); current = null; };
+
+        document.addEventListener('pointermove', onMove, { passive: true });
+        document.documentElement.addEventListener('pointerleave', onLeave);
+        return () => {
+            document.removeEventListener('pointermove', onMove);
+            document.documentElement.removeEventListener('pointerleave', onLeave);
+        };
+    }, []);
+}
 
 function App() {
-    useEffect(() => {
-        // --- Intersection Observer for Animations ---
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px 0px -50px 0px',
-            threshold: 0.15
-        };
+    const [showTop, setShowTop] = useState(false);
+    const [autoScroll, setAutoScroll] = useState(false);
+    const autoRaf = useRef(0);
 
-        const observer = new IntersectionObserver((entries) => {
+    useTilt();
+
+    useEffect(() => {
+        const stopSmooth = initSmoothScroll();
+
+        // Reveal-on-scroll (also picks up elements added later, e.g. "View All" projects)
+        const io = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    io.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, { rootMargin: '0px 0px -60px 0px', threshold: 0.1 });
+        const observeAll = () => document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+        observeAll();
+        const mo = new MutationObserver(observeAll);
+        mo.observe(document.getElementById('root'), { childList: true, subtree: true });
 
-        const fadeElements = document.querySelectorAll('.fade-in');
-        fadeElements.forEach(el => observer.observe(el));
+        // Split-flap headings: stagger the letters, then flip them in once the heading is on screen
+        const flapIo = new IntersectionObserver((entries) => {
+            entries.forEach(({ isIntersecting, target }) => {
+                if (!isIntersecting) return;
+                target.querySelectorAll('.fl').forEach((el, i) => el.style.setProperty('--i', i));
+                target.classList.add('flap');
+                flapIo.unobserve(target);
+            });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('.heading').forEach(h => flapIo.observe(h));
 
-        // --- Mouse Follower Blob ---
-        const blob = document.getElementById('cursor-blob');
-        const handlePointerMove = (event) => {
-            const { clientX, clientY } = event;
-            if (blob) {
-                blob.animate({
-                    left: `${clientX}px`,
-                    top: `${clientY}px`
-                }, { duration: 3000, fill: "forwards" });
-            }
+        const onScroll = () => setShowTop(window.scrollY > 60);
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        // Change the tab title when the visitor switches away
+        const onVisibility = () => {
+            document.title = document.visibilityState === 'visible' ? TITLE : 'Come back to my portfolio 👋';
         };
-        document.body.addEventListener('pointermove', handlePointerMove);
-
-        // --- 3D Tilt Effect on Glass Panels (Desktop Only) ---
-        const cards = document.querySelectorAll('.glass-panel');
-        const handleMouseMove = (e) => {
-            if (window.innerWidth <= 768) return;
-            const card = e.currentTarget;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -12;
-            const rotateY = ((x - centerX) / centerX) * 12;
-            
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        };
-
-        const handleMouseLeave = (e) => {
-            const card = e.currentTarget;
-            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-            card.style.transition = 'transform 0.5s ease';
-        };
-
-        const handleMouseEnter = (e) => {
-            const card = e.currentTarget;
-            card.style.transition = 'none';
-        };
-
-        cards.forEach(card => {
-            card.addEventListener('mousemove', handleMouseMove);
-            card.addEventListener('mouseleave', handleMouseLeave);
-            card.addEventListener('mouseenter', handleMouseEnter);
-        });
+        document.addEventListener('visibilitychange', onVisibility);
 
         return () => {
-            fadeElements.forEach(el => observer.unobserve(el));
-            document.body.removeEventListener('pointermove', handlePointerMove);
-            cards.forEach(card => {
-                card.removeEventListener('mousemove', handleMouseMove);
-                card.removeEventListener('mouseleave', handleMouseLeave);
-                card.removeEventListener('mouseenter', handleMouseEnter);
-            });
+            stopSmooth?.();
+            io.disconnect();
+            flapIo.disconnect();
+            mo.disconnect();
+            window.removeEventListener('scroll', onScroll);
+            document.removeEventListener('visibilitychange', onVisibility);
         };
     }, []);
 
+    // Auto scroll: glides down the page; any manual input stops it
+    useEffect(() => {
+        if (!autoScroll) return;
+        const step = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            if (window.scrollY >= max - 2) { setAutoScroll(false); return; }
+            const lenis = getLenis();
+            if (lenis) lenis.scrollTo(lenis.scroll + 1.6, { immediate: true });
+            else window.scrollBy(0, 1.6);
+            autoRaf.current = requestAnimationFrame(step);
+        };
+        autoRaf.current = requestAnimationFrame(step);
+        const stop = () => setAutoScroll(false);
+        const opts = { passive: true };
+        window.addEventListener('wheel', stop, opts);
+        window.addEventListener('touchstart', stop, opts);
+        window.addEventListener('keydown', stop);
+        return () => {
+            cancelAnimationFrame(autoRaf.current);
+            window.removeEventListener('wheel', stop, opts);
+            window.removeEventListener('touchstart', stop, opts);
+            window.removeEventListener('keydown', stop);
+        };
+    }, [autoScroll]);
+
+    const toggleAuto = useCallback(() => setAutoScroll(a => !a), []);
+
     return (
         <>
-            {/* Professional Subtle Background */}
-            <div className="bg-subtle-grid"></div>
-            <div id="cursor-blob"></div>
-
-            <Navbar />
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <Journey />
-            <Contact />
+            <Loader />
+            <Cursor />
+            <Navbar autoScroll={autoScroll} onToggleAutoScroll={toggleAuto} />
+            <main>
+                <Hero />
+                <GlobeSection />
+                <About />
+                <Skills />
+                <Education />
+                <Projects />
+                <Experience />
+                <Achievements />
+                <Certifications />
+                <GithubSection />
+                <Contact />
+            </main>
             <Footer />
             <Chatbot />
+            <a href="#home" aria-label="Back to top" className={`scroll-top ${showTop ? 'active' : ''}`}>
+                <ChevronUp />
+            </a>
         </>
     );
 }

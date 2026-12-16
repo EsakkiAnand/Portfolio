@@ -1,34 +1,52 @@
 import React from 'react';
+import { User, ArrowRight, Mail, MapPin, Phone, Languages } from 'lucide-react';
+import { profile, stats } from '../data';
+import Flap from './Flap';
+import Odometer from './Odometer';
 
 const About = () => {
     return (
-        <section id="about" className="section container">
-            <h2 className="section-title fade-in"><span className="text-gradient">About Me</span></h2>
-            <div className="about-content">
-                <div className="about-text fade-in">
-                    <p>I am a motivated Computer Science and Business Systems undergraduate based in Tirunelveli, India. My primary focus and deep expertise lie in Machine Learning, Deep Learning, and Large Language Models (LLMs), supported by strong skills in full-stack web development.</p>
-                    <p>I am experienced in building AI-driven solutions, data processing pipelines, and scalable APIs. My technical foundation is backed by hands-on ML internships and certifications from AWS, DeepLearning.AI, IBM, and NPTEL.</p>
-                    <p>My goal is to leverage my problem-solving abilities and hackathon achievements (including 1st Prize at VISAI Hackathon 2026, Aatral Project Expo, and Gracevity Project Expo) to excel in an AI/ML Engineer role, while continuing to build versatile full-stack applications.</p>
-                    <div style={{ marginTop: '2rem' }}>
-                        <a href="#projects" className="btn btn-outline">View My Work</a>
+        <section className="about" id="about">
+            <h2 className="heading"><User /> <Flap text="About" /> <span className="fl">Me</span></h2>
+
+            <div className="row">
+                <div className="image reveal">
+                    <div className="photo-3d tilt" data-tilt-max="12">
+                        <img src="profile.webp" alt={profile.name} />
+                        <div className="photo-frame" />
                     </div>
                 </div>
-                <div className="about-stats fade-in" style={{ transitionDelay: '0.2s' }}>
-                    <div className="stat-card glass-panel">
-                        <div className="stat-number">4+</div>
-                        <div className="stat-text">Internships</div>
+                <div className="content reveal">
+                    <h3>I'm {profile.name}</h3>
+                    <span className="tag">{profile.title}</span>
+
+                    <p>{profile.objective}</p>
+                    <p>{profile.objective2}</p>
+
+                    <div className="box-container">
+                        <div className="box">
+                            <p><Mail size={16} /> <span>email :</span> {profile.email}</p>
+                            <p><Phone size={16} /> <span>phone :</span> {profile.phone}</p>
+                        </div>
+                        <div className="box">
+                            <p><MapPin size={16} /> <span>place :</span> {profile.location}</p>
+                            <p><Languages size={16} /> <span>speaks :</span> {profile.languages.join(', ')}</p>
+                        </div>
                     </div>
-                    <div className="stat-card glass-panel">
-                        <div className="stat-number">7+</div>
-                        <div className="stat-text">Projects Built</div>
+
+                    <div className="stats">
+                        {stats.map(([n, label]) => (
+                            <div className="stat tilt" data-tilt-max="18" key={label}>
+                                <strong><Odometer value={n} /></strong>
+                                <small>{label}</small>
+                            </div>
+                        ))}
                     </div>
-                    <div className="stat-card glass-panel">
-                        <div className="stat-number">6+</div>
-                        <div className="stat-text">Hackathon Wins</div>
-                    </div>
-                    <div className="stat-card glass-panel">
-                        <div className="stat-number">8.5</div>
-                        <div className="stat-text">CGPA</div>
+
+                    <div className="resumebtn">
+                        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn">
+                            <span>Resume</span> <ArrowRight size={18} />
+                        </a>
                     </div>
                 </div>
             </div>
