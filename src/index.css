@@ -188,7 +188,7 @@ section { min-height: 100vh; padding: 6rem 9% 4rem; }
 @keyframes float { 50% { transform: translateY(-14px); } }
 
 .home .content h2 { font-size: 5rem; font-weight: 800; color: var(--deep-blue); line-height: 1.25; }
-.home .content h2 span { color: var(--orange); }
+.home .content h2 span { color: inherit; }
 .home .content p { font-size: 2.5rem; color: #000; font-weight: 600; padding: 1rem 0; }
 .home .content p .typing-text { color: #940808; }
 .home .content p .cursor-bar { color: #940808; font-weight: 400; animation: blink 0.8s step-end infinite; margin-left: 2px; }
