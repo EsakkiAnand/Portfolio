@@ -24,7 +24,7 @@ const Chatbot = () => {
         if (has('skill', 'tech', 'stack', 'language')) {
             return "Core skills: Python, Java, C, JavaScript & TypeScript; full stack with MERN, Angular, Next.js, Spring Boot, FastAPI, REST & WebSockets; ML/DL with Pandas, NumPy, Scikit-Learn, PyTorch, YOLOv8 & OpenCV; tools like Git, Docker, AWS, Vercel, Render, Hailo-8 and Raspberry Pi 5 AI HAT+.";
         } else if (has('project', 'work', 'portfolio', 'built')) {
-            return "Highlights: Seraph Zenith (drone vision & edge AI, 86.2% mAP@50), ServeQR (multi-restaurant QR ordering, live demo), MSME Hub (incubation platform, live demo) and a GPS + LoRa boundary surveillance system for coastal fishermen. See the Work section for all of them!";
+            return "Highlights: Retailer Credit Tracker (credit collection app for wholesalers, live demo), ReputIQ AI (AI reputation management SaaS), Seraph Zenith (drone vision & edge AI, 86.2% mAP@50), ServeQR (multi-restaurant QR ordering, live demo), MSME Hub (incubation platform, live demo) and a GPS + LoRa boundary surveillance system for coastal fishermen. See the Work section for all of them!";
         } else if (has('contact', 'email', 'hire', 'reach', 'phone')) {
             return `You can reach me at ${profile.email} or ${profile.phone}, or connect on LinkedIn via the links on this page.`;
         } else if (has('education', 'college', 'study', 'university', 'degree', 'cgpa')) {

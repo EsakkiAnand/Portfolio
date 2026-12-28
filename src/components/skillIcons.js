@@ -2,11 +2,11 @@ import {
     siPython, siC, siJavascript, siTypescript, siMongodb, siExpress, siReact, siNodedotjs, siAngular,
     siNextdotjs, siSpringboot, siFastapi, siPostgresql, siSocketdotio, siPandas, siNumpy, siScikitlearn,
     siPytorch, siOpencv, siOnnx, siGit, siDocker, siVercel, siRender, siRaspberrypi, siTailwindcss,
-    siVite, siYolo,
+    siVite, siYolo, siClaude, siPicsart, siDavinciresolve,
 } from 'simple-icons';
 import {
     Coffee, Cloud, Webhook, Database, Funnel, Gauge, Network, ScanEye, Microchip, Crown, Shuffle,
-    Puzzle, Mountain, Sparkles, BrainCircuit, Code,
+    Puzzle, Mountain, Sparkles, BrainCircuit, Code, Scissors, ImageUp, Clapperboard,
 } from 'lucide-react';
 
 // Brand logos (simple-icons) and fallbacks (lucide) for every skill name used in data.js.
@@ -57,6 +57,13 @@ export const ICONS = {
     LLMs: glyph(Sparkles, '#d97757'),
     'Computer Vision': glyph(ScanEye, '#5c3ee8'),
     'Edge AI': glyph(BrainCircuit, '#0ea5e9'),
+    Claude: brand(siClaude),
+    PicsArt: brand(siPicsart),
+    CapCut: glyph(Scissors, '#111111'),
+    'DaVinci Resolve': brand(siDavinciresolve, '#3a6ea5'),
+    'Adobe Photoshop': glyph(ImageUp, '#31a8ff'),
+    Photoshop: glyph(ImageUp, '#31a8ff'),
+    'After Effects': glyph(Clapperboard, '#7b61ff'),
     Leadership: glyph(Crown, '#f59e0b'),
     Adaptability: glyph(Shuffle, '#10b981'),
     'Problem Solving': glyph(Puzzle, '#8b5cf6'),

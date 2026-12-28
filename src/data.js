@@ -18,7 +18,7 @@ export const profile = {
     instagram: 'https://www.instagram.com/___.empire___',
     instagramUser: '___.empire___',
     resume: 'resume.pdf',
-    typed: ['Full Stack Development', 'AI/ML Engineering', 'Computer Vision', 'Edge AI Systems', 'REST APIs & Spring Boot'],
+    typed: ['AI-Powered Visual Editing', 'Full Stack Development', 'AI/ML Engineering', 'Computer Vision', 'Edge AI Systems', 'REST APIs & Spring Boot'],
     objective:
         'Computer Science and Business Systems undergraduate with hands-on experience in software development and AI/ML technologies. Skilled in Java, Python, JavaScript, and full-stack development, with knowledge of building responsive applications, developing REST APIs, and database management.',
     objective2:
@@ -35,10 +35,13 @@ export const stats = [
 
 export const skills = [
     { title: 'Programming Languages', icon: 'code', items: ['Python', 'Java', 'C', 'JavaScript', 'TypeScript'] },
-    { title: 'Full Stack Development', icon: 'globe', items: ['MERN Stack', 'Angular', 'Next.js', 'Spring Boot', 'FastAPI', 'REST API', 'WebSockets', 'SQL', 'PostgreSQL'] },
+    { title: 'Frontend & Full Stack', icon: 'layout', items: ['MERN Stack', 'Angular', 'Next.js'] },
+    { title: 'Backend & Databases', icon: 'server', items: ['Spring Boot', 'FastAPI', 'REST API', 'WebSockets', 'SQL', 'PostgreSQL'] },
     { title: 'Machine Learning', icon: 'brain', items: ['Pandas', 'NumPy', 'Scikit-Learn', 'Preprocessing', 'Model Evaluation'] },
-    { title: 'Deep Learning & Vision', icon: 'eye', items: ['PyTorch', 'YOLOv8', 'OpenCV', 'ONNX', 'CNN', 'Grad-CAM'] },
-    { title: 'AI, Edge & DevOps Tools', icon: 'cpu', items: ['Git', 'Docker', 'AWS', 'Vercel', 'Render', 'Hailo-8', 'Raspberry Pi 5 AI HAT+'] },
+    { title: 'Deep Learning & Vision', icon: 'eye', items: ['PyTorch', 'YOLOv8', 'OpenCV', 'CNN', 'Grad-CAM'] },
+    { title: 'Edge AI', icon: 'cpu', items: ['ONNX', 'Hailo-8', 'Raspberry Pi 5 AI HAT+'] },
+    { title: 'Cloud & DevOps', icon: 'cloud', items: ['Git', 'Docker', 'AWS', 'Vercel', 'Render'] },
+    { title: 'AI-Powered Visual Editing', icon: 'wand', items: ['Claude', 'PicsArt', 'CapCut', 'DaVinci Resolve', 'Adobe Photoshop', 'After Effects'] },
     { title: 'Soft Skills', icon: 'users', items: ['Leadership', 'Adaptability', 'Problem Solving', 'Resilience'] },
 ];
 
@@ -48,6 +51,7 @@ export const techCloud = [
     'MongoDB', 'Spring Boot', 'FastAPI', 'REST API', 'WebSockets', 'SQL', 'PostgreSQL', 'Tailwind', 'Vite',
     'Pandas', 'NumPy', 'Scikit-Learn', 'PyTorch', 'YOLOv8', 'OpenCV', 'ONNX', 'Hailo-8', 'Raspberry Pi',
     'Git', 'Docker', 'AWS', 'Vercel', 'Render', 'LLMs', 'Computer Vision', 'Edge AI',
+    'Claude', 'PicsArt', 'CapCut', 'DaVinci Resolve', 'Photoshop', 'After Effects',
 ];
 
 export const education = [
@@ -71,12 +75,34 @@ export const education = [
 
 export const projects = [
     {
+        title: 'Retailer Credit Tracker',
+        subtitle: 'Credit Collection Management for Wholesalers',
+        icon: 'wallet',
+        grad: 'linear-gradient(135deg, #059669, #4a90e2)',
+        tags: ['React 19', 'Node.js', 'Express 5', 'MongoDB', 'JWT', 'Zod'],
+        desc: 'Replaces notebook credit tracking for wholesalers: retailer ledgers, credit bills with due dates and part payments, overdue tracking, payment-habit ratings, follow-up call lists, WhatsApp reminders, printable receipts and period reports with CSV export.',
+        github: 'https://github.com/EsakkiAnand/retailer-credit-tracker',
+        live: 'https://retailer-credit-tracker.vercel.app',
+        featured: true,
+    },
+    {
+        title: 'ReputIQ AI',
+        subtitle: 'AI Reputation Management SaaS',
+        icon: 'star',
+        grad: 'linear-gradient(135deg, #f59e0b, #7c3aed)',
+        tags: ['React', 'TypeScript', 'Spring Boot', 'FastAPI', 'Gemini', 'PostgreSQL', 'Docker'],
+        desc: 'Multi-tenant SaaS for agencies and local businesses: QR review touchpoints, Google Business Profile integration, an AI review agent with human-in-the-loop replies, sentiment analytics, AI poster generation, white-label domains and subscription billing.',
+        github: 'https://github.com/EsakkiAnand/Reputiq',
+        featured: true,
+    },
+    {
         title: 'Seraph Zenith',
         subtitle: 'AI-Powered Drone Vision & Edge AI System',
         icon: 'zap',
         grad: 'linear-gradient(135deg, #2506ad, #00e5ff)',
         tags: ['React', 'Spring Boot', 'PyTorch', 'YOLOv8', 'ONNX', 'Hailo-8'],
         desc: 'Real-time computer vision system and monitoring dashboard for aerial object detection, environmental hazard recognition and stranded-victim detection. 86.2% mAP@50, 43.5 FPS on RTX 3050; exported to ONNX and deployed on Hailo-8 (Raspberry Pi 5 AI HAT+).',
+        github: 'https://github.com/EsakkiAnand/Environmental-Hazards-Detection',
         featured: true,
     },
     {
@@ -96,8 +122,45 @@ export const projects = [
         grad: 'linear-gradient(135deg, #0d9488, #2506ad)',
         tags: ['React', 'Vite', 'TypeScript', 'Tailwind', 'Spring Boot', 'FastAPI', 'AWS'],
         desc: 'Responsive public homepage and reusable UI components for an incubation platform connecting MSME problem statements with students, mentors and institutional resources.',
+        github: 'https://github.com/EsakkiAnand/MSME-Hub',
         live: 'https://fxec-msme-hub.vercel.app/',
         featured: true,
+    },
+    {
+        title: 'Route Resilience',
+        subtitle: 'Satellite Map Healing & Road Network Analysis',
+        icon: 'route',
+        grad: 'linear-gradient(135deg, #0b3d91, #22c55e)',
+        tags: ['Python', 'PyTorch', 'U-Net', 'Sentinel-2', 'OpenStreetMap', 'Graph Analysis'],
+        desc: 'Two-stage pipeline that extracts a connected, routable road network from satellite imagery even where roads are hidden by canopy, shadows or cloud, then finds structurally critical junctions and simulates the impact of closing them.',
+        github: 'https://github.com/EsakkiAnand/Route-Resilience',
+    },
+    {
+        title: 'ARTEMIS',
+        subtitle: 'RL + LLM Cyber Attack Simulation Platform',
+        icon: 'crosshair',
+        grad: 'linear-gradient(135deg, #b91c1c, #1e1329)',
+        tags: ['React', 'Flask', 'Socket.IO', 'Stable-Baselines3', 'LangChain', 'SHAP', 'Docker'],
+        desc: 'Simulates adaptive attacks inside a Docker sandbox using a reinforcement-learning agent and an LLM planner, streams live attack graphs and timelines to a dashboard, and explains defences with SHAP-based countermeasure reports.',
+        github: 'https://github.com/EsakkiAnand/ARTEMIS',
+    },
+    {
+        title: 'Smart Energy Fault Diagnostics',
+        subtitle: 'ML Fault Detection for Industrial Motors',
+        icon: 'activity',
+        grad: 'linear-gradient(135deg, #ff7b00, #0d9488)',
+        tags: ['Python', 'Scikit-learn', 'LightGBM', 'XGBoost', 'Streamlit'],
+        desc: 'Classifies motor health into 11 classes (normal plus 10 fault types, including inverter open-circuits) from 48 stator-current sensor features, reaching 99.97% accuracy, with an interactive dashboard for live predictions.',
+        github: 'https://github.com/EsakkiAnand/Smart-Energy-Fault-Diagnostic-System-for-industrial-motors',
+    },
+    {
+        title: 'Nellai Emirates Plot Explorer',
+        subtitle: 'Real Estate Website for The Bull Assets',
+        icon: 'map',
+        grad: 'linear-gradient(135deg, #153256, #b5985e)',
+        tags: ['JavaScript', 'Three.js', 'Leaflet', 'Node.js', 'SEO'],
+        desc: 'Plot-sales site with an interactive master plan, a 3D layout view, a georeferenced satellite overlay where every plot is clickable, a plot finder with availability, an EMI estimator and an admin panel for plots, pricing and enquiries.',
+        github: 'https://github.com/EsakkiAnand/BullAssets',
     },
     {
         title: 'Geospatial Boundary Surveillance',
@@ -202,6 +265,15 @@ export const experience = [
         role: 'AIML In-plant Training',
         date: 'May – June 2024',
         points: ['Gained exposure to artificial intelligence and machine learning workflows.'],
+    },
+    {
+        org: 'AI-Powered Visual Editor',
+        role: 'AI Editor',
+        date: 'Present',
+        points: [
+            'Edit visuals with AI-assisted workflows, using Claude to edit effectively.',
+            'Previously edited with PicsArt, CapCut, DaVinci Resolve, Adobe Photoshop and After Effects.',
+        ],
     },
 ];
 

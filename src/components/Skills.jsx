@@ -15,6 +15,9 @@ const accents = [
     ['#34d399', '#0ea5e9'],
     ['#fb923c', '#e11d48'],
     ['#a78bfa', '#6366f1'],
+    ['#22d3ee', '#0d9488'],
+    ['#ff4ecd', '#ff7b00'],
+    ['#facc15', '#16a34a'],
 ];
 
 const Skills = () => {
